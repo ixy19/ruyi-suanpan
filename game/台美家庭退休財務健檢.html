@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台美家庭退休財務健檢｜Financial Decision Framework™</title>
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-subtle: #f1efe9;
+      --ink: #1c242b;
+      --ink-secondary: #5a6570;
+      --border: #dcd8ce;
+      --border-strong: #c5bfb2;
+      --accent: #1e433c;
+      --accent-hover: #15312c;
+      --ok-bg: #edf4f0;
+      --ok-fg: #1b5e3a;
+      --warn-bg: #faf3e4;
+      --warn-fg: #8a5308;
+      --risk-bg: #faeceb;
+      --risk-fg: #8e2420;
+      --radius: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* 刊頭：專業簡報風格 */
+    .masthead {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 20px;
+    }
+
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+    }
+
+    .masthead h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+    }
+
+    .masthead p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+    }
+
+    /* 進度列：精簡線條 */
+    .progress-bar-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 7px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track {
+      height: 4px;
+      background: var(--surface-subtle);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .track-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    /* 模組卡片 */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .card-header p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .q-block {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--surface-subtle);
+    }
+
+    .q-block:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .q-title {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .q-note {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .choice:hover {
+      border-color: var(--accent);
+      background: var(--surface-subtle);
+    }
+
+    .choice input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* 按鈕群 */
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-subtle);
+    }
+
+    .validation-msg {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--risk-fg);
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    /* 診斷結果區 */
+    #result-panel {
+      display: none;
+      margin-top: 28px;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-ok { background: var(--ok-bg); color: var(--ok-fg); }
+    .tag-warn { background: var(--warn-bg); color: var(--warn-fg); }
+    .tag-risk { background: var(--risk-bg); color: var(--risk-fg); }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 20px;
+      font-size: 13.5px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .matrix-table th {
+      color: var(--ink-secondary);
+      font-weight: 600;
+      background: var(--surface-subtle);
+    }
+
+    .redflag-panel {
+      background: var(--risk-bg);
+      border: 1px solid #e6b8b5;
+      border-left: 3px solid var(--risk-fg);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin: 16px 0 20px;
+    }
+
+    .redflag-panel h3 {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      color: var(--risk-fg);
+    }
+
+    .redflag-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+    }
+
+    .redflag-panel li {
+      margin-bottom: 5px;
+    }
+
+    .export-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 320px;
+      overflow-y: auto;
+      margin: 10px 0 12px;
+      color: var(--ink);
+    }
+
+    .feedback-line {
+      font-size: 13px;
+      color: var(--ok-fg);
+      font-weight: 600;
+      min-height: 20px;
+      margin-top: 6px;
+    }
+
+    .consult-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-top: 22px;
+    }
+
+    .consult-box h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    .consult-box p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    .boundary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+    }
+
+    .boundary-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+
+    .boundary-cell strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--ink);
+    }
+
+    .disclaimer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-meta">
+        <span>Financial Decision Framework™</span>
+        <span>Cross-Border Retirement Readiness</span>
+      </div>
+      <h1>台美家庭退休財務健檢</h1>
+      <p>盤點退休現金流缺口、稅務三桶水結構、壽險/長照/失能防護與跨國傳承紅旗，協助您區分「自行檢視項目」與「需交由會計師、遺產律師或財務顧問處理之議題」。</p>
+    </header>
+
+    <div class="progress-bar-box">
+      <div class="progress-info">
+        <span id="progress-text">完成進度：0 / 12 題</span>
+        <span id="progress-num">0%</span>
+      </div>
+      <div class="track">
+        <div class="track-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <form id="assessment-form">
+      <!-- 模組 A -->
+      <section class="card">
+        <div class="card-header">
+          <h2>01. 退休現金流與資金缺口</h2>
+          <p>檢視退休時間窗口、生活開銷估算與保證終身年金覆蓋率</p>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q1. 距離預計退休還有多少年？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q1" value="3" required /> 15 年以上（具備較長複利與稅務結構調整時間）</label>
+            <label class="choice"><input type="radio" name="q1" value="2" /> 5–15 年（適合開始評估提領順序與稅務轉換窗口）</label>
+            <label class="choice"><input type="radio" name="q1" value="1" /> 5 年內或已退休（重點在現金流穩定、通膨抗性與提領秩序）</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q2. 是否已估算退休後的「基本生活開銷」與「理想生活開銷」？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q2" value="3" required /> 已列出明細，並納入通膨與醫療預備金</label>
+            <label class="choice"><input type="radio" name="q2" value="2" /> 有粗略估算，但尚未細算醫療與通膨影響</label>
+            <label class="choice"><input type="radio" name="q2" value="0" /> 尚未估算</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q3. 退休後的「保證終身現金流」（美國 Social Security、企業 Pension、台灣勞保/公保年金）預計覆蓋多少基本開銷？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q3" value="3" required /> 60% 以上</label>
+            <label class="choice"><input type="radio" name="q3" value="2" /> 30%–59%</label>
+            <label class="choice"><input type="radio" name="q3" value="1" /> 低於 30% 或尚未確認</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模組 B -->
+      <section class="card">
+        <div class="card-header">
+          <h2>02. 資產結構與稅務三桶水</h2>
+          <p>檢視稅前延稅、免稅成長與稅後一般帳戶分散度，以及台灣資產申報合規</p>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q4. 家庭退休資產在「稅前延稅 / 免稅成長 / 稅後一般」三類帳戶的分布現況？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q4" value="3" required /> 三類皆有且分布相對均衡（如 401k/IRA、Roth/HSA、一般券商/台股/房產）</label>
+            <label class="choice"><input type="radio" name="q4" value="2" /> 涵蓋其中兩類，但可進一步平衡未來課稅彈性</label>
+            <label class="choice"><input type="radio" name="q4" value="1" /> 超過 80% 集中在單一「稅前延稅帳戶」（需留意未來 RMD 強制提領稅負）</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q5. 是否清楚各帳戶提領規則與稅務影響（如 59.5 歲限制、73/75 歲 RMD、社安金最高 85% 應稅門檻）？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q5" value="3" required /> 清楚了解，並有初步提領順序規劃</label>
+            <label class="choice"><input type="radio" name="q5" value="2" /> 了解部分規則，尚未規劃提領順序</label>
+            <label class="choice"><input type="radio" name="q5" value="0" /> 尚不熟悉相關規則</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q6. 針對台灣資產（銀行帳戶、台股、保單、不動產），是否已確認美國稅法下的申報義務（FBAR、FATCA、PFIC）？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q6" value="3" data-flag="" required /> 無台灣資產，或已由會計師確認申報合規</label>
+            <label class="choice"><input type="radio" name="q6" value="1" data-flag="台灣資產合規（FBAR/FATCA/PFIC 申報門檻待確認）" /> 有台灣資產，但不確定是否觸及申報門檻或 PFIC 稅務影響</label>
+            <label class="choice"><input type="radio" name="q6" value="0" data-flag="台灣資產申報缺口（FBAR/FATCA/PFIC 需跨國 CPA 檢視）" /> 持有台灣資產但尚未確認或申報過</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模組 C -->
+      <section class="card">
+        <div class="card-header">
+          <h2>03. 風險防護網（Income / Life / LTC）</h2>
+          <p>檢視工作收入中斷、家庭責任壽險與長期照護資金準備</p>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q7. 若主要經濟來源者因傷病無法工作 6 個月以上，緊急預備金與失能保障能否支撐家庭開銷？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q7" value="3" required /> 已退休，或有充足預備金與失能保障</label>
+            <label class="choice"><input type="radio" name="q7" value="2" /> 僅有緊急預備金，缺乏失能收入保障</label>
+            <label class="choice"><input type="radio" name="q7" value="0" /> 家庭現金流將立即出現缺口</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q8. 人壽保險（Life Insurance）配置是否符合現階段家庭責任或傳承需求？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q8" value="3" required /> 已依房貸、子女教育或資產傳承需求配置並定期檢視</label>
+            <label class="choice"><input type="radio" name="q8" value="1" /> 僅有公司團保（離職即失效），無個人保障</label>
+            <label class="choice"><input type="radio" name="q8" value="0" /> 無人壽保險或多年未檢視</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q9. 面對美國或台灣長期照護（LTC）與老年醫療支出，是否有明確的資金準備？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q9" value="3" required /> 已配置長照險 / 具長照附加條款保單，或設有專屬醫療準備金</label>
+            <label class="choice"><input type="radio" name="q9" value="1" /> 預計由退休資產支應，但尚未試算過金額</label>
+            <label class="choice"><input type="radio" name="q9" value="0" /> 尚未評估長照與醫療支出影響</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模組 D -->
+      <section class="card">
+        <div class="card-header">
+          <h2>04. 受益人與跨國傳承</h2>
+          <p>檢視受益人指定、跨國婚姻/身分結構與信託法律文件</p>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q10. 401(k)、IRA、人壽保險與銀行帳戶的「受益人名單（Beneficiary）」最近檢視時間？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q10" value="3" data-flag="" required /> 近 2 年內確認過，且已設定第一與第二順位受益人</label>
+            <label class="choice"><input type="radio" name="q10" value="1" data-flag="受益人名單久未更新（需核對法定姓名與順位）" /> 開戶時填寫後未再更新</label>
+            <label class="choice"><input type="radio" name="q10" value="0" data-flag="受益人指定未設定或不明確（優先於遺囑效力，需儘速確認）" /> 空白或不確定</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q11. 家庭成員的國籍、稅務身分或退休居住地情境為何？</div>
+          <div class="q-note">此題用於辨識跨國稅務與遺產傳承紅旗，不計入基礎結構分數。</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q11" value="0" data-flag="" required /> 夫妻皆為美國公民，且計畫續留美國退休</label>
+            <label class="choice"><input type="radio" name="q11" value="0" data-flag="非美籍或綠卡配偶跨國傳承（夫妻間無無限額婚姻遺產稅豁免，需評估 QDOT/贈與規劃）" /> 一方為美國公民，另一方為綠卡或非美籍（NRA）</label>
+            <label class="choice"><input type="radio" name="q11" value="0" data-flag="非公民身分或跨國退休移居（需檢視雙邊稅務居民認定與資產跨境配置）" /> 夫妻皆為綠卡/工作簽證，或計畫退休後搬回台灣長住</label>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-title">Q12. 是否已建立基本法律文件（遺囑 Will、生前信託 Living Trust、持久財務授權書 POA、醫療預立指示）？</div>
+          <div class="choice-list">
+            <label class="choice"><input type="radio" name="q12" value="3" data-flag="" required /> 已針對台美兩地資產狀況完成設立</label>
+            <label class="choice"><input type="radio" name="q12" value="1" data-flag="法律文件僅涵蓋單一地區（跨國資產需留意信託與遺囑跨境執行限制）" /> 僅在美國有基本文件，未涵蓋台灣資產（或反之）</label>
+            <label class="choice"><input type="radio" name="q12" value="0" data-flag="尚未建立基本遺囑、信託或授權書（需由遺產規劃律師協助評估）" /> 尚未設立</label>
+          </div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">產出財務健檢診斷書</button>
+        <button type="button" id="reset-btn" class="btn btn-outline">清除重填</button>
+      </div>
+      <div class="validation-msg" id="validation-msg"></div>
+    </form>
+
+    <!-- 結果區 -->
+    <section id="result-panel" class="card">
+      <div class="status-row">
+        <div>
+          <h2 style="margin:0; font-size:18px;">退休財務結構診斷報告</h2>
+          <div id="report-meta" style="font-size:12.5px; color:var(--ink-secondary); margin-top:2px;"></div>
+        </div>
+        <span id="overall-tag" class="tag"></span>
+      </div>
+
+      <p id="overall-summary" style="margin:0 0 14px; font-size:14.5px;"></p>
+
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>檢視構面</th>
+            <th>得分</th>
+            <th>狀態燈號</th>
+          </tr>
+        </thead>
+        <tbody id="matrix-body"></tbody>
+      </table>
+
+      <div id="redflag-box" class="redflag-panel" style="display:none;">
+        <h3>跨國與法律紅旗提醒（建議納入專業人士檢視）</h3>
+        <ul id="redflag-list"></ul>
+      </div>
+
+      <div style="margin-top:18px;">
+        <strong style="font-size:14.5px;">結構化診斷摘要（可複製留存或提供專業討論）</strong>
+        <div class="export-box" id="summary-output"></div>
+        <button type="button" id="copy-summary-btn" class="btn btn-outline">複製完整診斷摘要</button>
+        <div class="feedback-line" id="copy-feedback"></div>
+      </div>
+
+      <div class="consult-box">
+        <h3>預約 15 分鐘美國生活與退休配置需求評估</h3>
+        <p>
+          若希望釐清上述紅黃燈項目的處理先後次序，或判斷哪些環節需由跨國會計師（CPA/EA）、遺產規劃律師或財務與保險專業人士協助，歡迎填寫 15 分鐘初步需求評估表單。
+        </p>
+
+        <div class="boundary-grid">
+          <div class="boundary-cell">
+            <strong>15 分鐘對談重點</strong>
+            盤點現況與優先順序、梳理問題焦點、對齊適合諮詢的專業分工。
+          </div>
+          <div class="boundary-cell">
+            <strong>服務範疇界線</strong>
+            不進行個別報稅或法律代理，亦不在短談中推銷單一金融商品。
+          </div>
+        </div>
+
+        <a
+          id="booking-cta"
+          href="https://forms.gle/nkNbpcnF3XNYbhJTA"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+        >
+          預約 15 分鐘美國生活與退休配置需求評估 ↗
+        </a>
+        <div class="feedback-line" id="booking-feedback"></div>
+      </div>
+
+      <div class="disclaimer">
+        <strong>聲明：</strong>本工具僅供一般財務教育與自我結構盤點參考，不構成個別稅務、法律、會計或投資建議。台美兩地稅法與跨境繼承規範具高度專業性且可能隨法規修訂調整，實際執行前請諮詢具相應執照之專業人士。
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const BOOKING_SHORT_URL = "https://forms.gle/nkNbpcnF3XNYbhJTA";
+    const TOTAL_Q = 12;
+
+    const form = document.getElementById("assessment-form");
+    const resultPanel = document.getElementById("result-panel");
+    const validationMsg = document.getElementById("validation-msg");
+
+    let latestCompactTag = "";
+
+    function updateProgress() {
+      let count = 0;
+      for (let i = 1; i <= TOTAL_Q; i++) {
+        if (form.querySelector(`input[name="q${i}"]:checked`)) count++;
+      }
+      const pct = Math.round((count / TOTAL_Q) * 100);
+      document.getElementById("progress-text").textContent = `完成進度：${count} / ${TOTAL_Q} 題`;
+      document.getElementById("progress-num").textContent = `${pct}%`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+    }
+
+    form.addEventListener("change", () => {
+      validationMsg.textContent = "";
+      updateProgress();
+    });
+
+    function rateModule(score, max) {
+      const ratio = score / max;
+      if (ratio >= 0.75) return { label: "綠燈｜結構穩健", cls: "tag-ok" };
+      if (ratio >= 0.45) return { label: "黃燈｜局部留意", cls: "tag-warn" };
+      return { label: "紅燈｜優先檢視", cls: "tag-risk" };
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const scores = {};
+      const flags = [];
+
+      for (let i = 1; i <= TOTAL_Q; i++) {
+        const picked = form.querySelector(`input[name="q${i}"]:checked`);
+        if (!picked) {
+          validationMsg.textContent = `請先完成第 ${i} 題後再產出診斷書。`;
+          return;
+        }
+        scores[`q${i}`] = Number(picked.value);
+        if (picked.dataset.flag) {
+          flags.push(picked.dataset.flag);
+        }
+      }
+
+      const sA = scores.q1 + scores.q2 + scores.q3;       // 0-9
+      const sB = scores.q4 + scores.q5 + scores.q6;       // 0-9
+      const sC = scores.q7 + scores.q8 + scores.q9;       // 0-9
+      const sD = scores.q10 + scores.q12;                 // 0-6
+      const total = sA + sB + sC + sD;                    // 0-33
+      const maxTotal = 33;
+
+      let overallLabel, overallClass, overallSummary;
+      if (total >= 25) {
+        overallLabel = `綠燈｜結構穩健（${total} / ${maxTotal}）`;
+        overallClass = "tag-ok";
+        overallSummary = "整體退休現金流、稅務分散與風險防護具備穩固基礎。建議聚焦退休前後提領順序優化、Roth 稅務策略評估，並維持跨國與法律文件同步。";
+      } else if (total >= 15) {
+        overallLabel = `黃燈｜局部缺口（${total} / ${maxTotal}）`;
+        overallClass = "tag-warn";
+        overallSummary = "已建立一定退休資產基礎，但在稅務桶子比例、長照/失能防護或跨境合規細節仍有調整空間。建議先補強高衝擊風險缺口，再逐步優化提領與資產配置。";
+      } else {
+        overallLabel = `紅燈｜急需盤點（${total} / ${maxTotal}）`;
+        overallClass = "tag-risk";
+        overallSummary = "退休現金流缺口、帳戶稅務結構或風險防護網仍有較多待釐清項目。建議先從盤點基本生活開銷、核對受益人名單與建立風險底線開始。";
+      }
+
+      const tagEl = document.getElementById("overall-tag");
+      tagEl.className = `tag ${overallClass}`;
+      tagEl.textContent = overallLabel;
+
+      const dateStr = new Date().toISOString().slice(0, 10);
+      document.getElementById("report-meta").textContent = `產出日期：${dateStr}｜教育與自我盤點參考`;
+      document.getElementById("overall-summary").textContent = overallSummary;
+
+      const rA = rateModule(sA, 9);
+      const rB = rateModule(sB, 9);
+      const rC = rateModule(sC, 9);
+      const rD = rateModule(sD, 6);
+
+      document.getElementById("matrix-body").innerHTML = `
+        <tr><td>01. 退休現金流與資金缺口</td><td>${sA} / 9</td><td><span class="tag ${rA.cls}">${rA.label}</span></td></tr>
+        <tr><td>02. 資產結構與稅務三桶水</td><td>${sB} / 9</td><td><span class="tag ${rB.cls}">${rB.label}</span></td></tr>
+        <tr><td>03. 風險防護網（Income / Life / LTC）</td><td>${sC} / 9</td><td><span class="tag ${rC.cls}">${rC.label}</span></td></tr>
+        <tr><td>04. 受益人與跨國傳承</td><td>${sD} / 6</td><td><span class="tag ${rD.cls}">${rD.label}</span></td></tr>
+      `;
+
+      const flagBox = document.getElementById("redflag-box");
+      const flagList = document.getElementById("redflag-list");
+      if (flags.length > 0) {
+        flagBox.style.display = "block";
+        flagList.innerHTML = flags.map((item) => `<li>${item}</li>`).join("");
+      } else {
+        flagBox.style.display = "none";
+        flagList.innerHTML = "";
+      }
+
+      const flagText = flags.length > 0
+        ? flags.map((item, idx) => `${idx + 1}. ${item}`).join("\n")
+        : "無特定跨國／法律紅旗觸發（仍建議定期檢視受益人與稅務法規變動）";
+
+      const fullSummary = `【台美家庭退休財務健檢】自我診斷摘要（${dateStr}）
+----------------------------------------
+整體評級：${overallLabel}
+- 01. 退休現金流與資金缺口：${rA.label}（${sA}/9）
+- 02. 資產結構與稅務三桶水：${rB.label}（${sB}/9）
+- 03. 風險防護網（Income / Life / LTC）：${rC.label}（${sC}/9）
+- 04. 受益人與跨國傳承：${rD.label}（${sD}/6）
+
+跨國與法律紅旗提醒：
+${flagText}
+
+自行可先檢視項目：
+- 核對 401(k) / IRA / 券商 / 保單第一與第二順位受益人法定姓名與生日
+- 至 ssa.gov 下載最新 Social Security 預估報告
+- 依「稅前延稅 / 免稅成長 / 稅後一般」整理資產餘額比例
+
+建議諮詢專業分工：
+- 跨國會計師（CPA / EA）：台灣資產 FBAR/FATCA/PFIC 合規與提領稅務試算
+- 遺產規劃律師（Estate Attorney）：生前信託、QDOT、持久授權書（POA）與跨國傳承
+- 持照財務與保險顧問：提領順序與 Roth 策略評估、壽險/長照/失能風險轉嫁
+
+※ 僅供財務教育與自我盤點參考，不構成個別稅務、法律或投資建議。`;
+
+      document.getElementById("summary-output").textContent = fullSummary;
+      document.getElementById("copy-feedback").textContent = "";
+      document.getElementById("booking-feedback").textContent = "";
+
+      latestCompactTag = `[${overallLabel}] 紅旗：${flags.length > 0 ? flags.join("；") : "無"}`;
+
+      resultPanel.style.display = "block";
+      resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("copy-summary-btn").addEventListener("click", async () => {
+      const text = document.getElementById("summary-output").textContent;
+      const fb = document.getElementById("copy-feedback");
+      try {
+        await navigator.clipboard.writeText(text);
+        fb.textContent = "已複製完整診斷摘要至剪貼簿。";
+      } catch {
+        fb.textContent = "請手動選取上方摘要文字並複製。";
+      }
+    });
+
+    document.getElementById("booking-cta").addEventListener("click", async () => {
+      const fb = document.getElementById("booking-feedback");
+      if (!latestCompactTag) return;
+      try {
+        await navigator.clipboard.writeText(latestCompactTag);
+        fb.textContent = `已為您複製診斷標籤（${latestCompactTag}），開啟表單後可直接貼上至需求說明欄位。`;
+      } catch {
+        fb.textContent = `診斷標籤：${latestCompactTag}`;
+      }
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      form.reset();
+      resultPanel.style.display = "none";
+      validationMsg.textContent = "";
+      latestCompactTag = "";
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
