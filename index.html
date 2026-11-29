@@ -277,6 +277,525 @@
     gap: 20px;
   }
 
+  /* =========================================================================
+     【天機財報】專屬財經＋命理整合樣式（融入原站深海藍與暖金風格）
+     ========================================================================= */
+  .nav-highlight {
+    background: var(--gold-light);
+    color: var(--navy) !important;
+    border: 1px solid var(--gold);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  .tenki-wrapper {
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    background: #fff;
+    border: 1.5px solid var(--gold);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(16, 36, 61, 0.06);
+  }
+
+  .tenki-ticker {
+    background: #0c1b30;
+    color: #f3dfb9;
+    font-size: 12px;
+    padding: 7px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+  }
+
+  .tenki-ticker-tag {
+    background: var(--gold);
+    color: #0c1b30;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 6px;
+  }
+
+  .tenki-masthead {
+    background: linear-gradient(135deg, var(--navy) 0%, #0c1b30 100%);
+    color: #fff;
+    padding: 32px 24px 28px;
+    text-align: center;
+    border-bottom: 3px double var(--gold);
+  }
+
+  .tenki-masthead .eyebrow {
+    color: #f3dfb9;
+    margin-bottom: 6px;
+  }
+
+  .tenki-masthead h2 {
+    font-size: clamp(22px, 3.5vw, 30px);
+    color: #fff;
+    margin: 0 0 10px;
+    letter-spacing: 1px;
+  }
+
+  .tenki-masthead h2 span {
+    color: #f3dfb9;
+  }
+
+  .tenki-masthead p {
+    color: #d6e0ec;
+    font-size: 14.5px;
+    max-width: 660px;
+    margin: 0 auto 14px;
+    line-height: 1.7;
+  }
+
+  .tenki-meta-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #f3dfb9;
+    border-top: 1px solid rgba(243, 223, 185, 0.25);
+    padding-top: 10px;
+  }
+
+  .tenki-body {
+    padding: 32px 36px;
+  }
+
+  .tenki-mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .tenki-mode-btn {
+    padding: 12px;
+    border: 1.5px solid var(--line);
+    background: #f8fafc;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+    transition: all 0.2s;
+  }
+
+  .tenki-mode-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+
+  .tenki-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .tenki-field label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .tenki-field input,
+  .tenki-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+  }
+
+  .tenki-birth-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tenki-quiz-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+
+  .tenki-quiz-q {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .tenki-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 6px;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+
+  .tenki-option:hover {
+    border-color: var(--gold);
+  }
+
+  .tenki-submit-btn {
+    width: 100%;
+    padding: 14px 20px;
+    background: var(--navy);
+    color: #f3dfb9;
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+
+  .tenki-submit-btn:hover {
+    background: #0c1b30;
+    transform: translateY(-1px);
+  }
+
+  #tenkiReportOutput {
+    display: none;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 2px dashed var(--line);
+  }
+
+  .tenki-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .tenki-kpi-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .tenki-kpi-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .tenki-kpi-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .tenki-kpi-sub {
+    font-size: 12px;
+    color: #9a742c;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .tenki-core-box {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  .tenki-core-box h4 {
+    color: var(--navy);
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+
+  .tenki-table-wrap {
+    overflow-x: auto;
+    margin: 12px 0 22px;
+  }
+
+  .tenki-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 640px;
+  }
+
+  .tenki-table th {
+    background: var(--navy);
+    color: #f3dfb9;
+    text-align: left;
+    padding: 11px 12px;
+    font-weight: 700;
+  }
+
+  .tenki-table td {
+    padding: 12px;
+    border: 1px solid #e2e8f0;
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  .tenki-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  .badge-bull {
+    display: inline-block;
+    background: #fdeceb;
+    color: #b83a2d;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+
+  .badge-steady {
+    display: inline-block;
+    background: #e6f3f1;
+    color: #216861;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+
+  .tenki-strategy-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .tenki-strategy-list li {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .tenki-strategy-list strong {
+    display: block;
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .tenki-action-box {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 12px;
+    padding: 22px 24px;
+    border: 1px solid var(--gold);
+  }
+
+  .tenki-action-box h4 {
+    color: #f3dfb9;
+    font-size: 17px;
+    margin: 0 0 8px;
+  }
+
+  .tenki-action-box p {
+    color: #d6e0ec;
+    font-size: 14px;
+    margin: 0 0 16px;
+    line-height: 1.6;
+  }
+
+  .tenki-cta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .tenki-cta-btn {
+    display: inline-block;
+    text-align: center;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+  }
+
+  .tenki-cta-gold {
+    background: var(--gold);
+    color: #0c1b30;
+  }
+
+  .tenki-cta-outline {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(243, 223, 185, 0.5);
+  }
+
+  .tenki-tools-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  /* =========================================================================
+     【電子報訂閱卡片】報表底部與全站頁尾雙軌共用
+     ========================================================================= */
+  .ruyi-nl-card {
+    background: linear-gradient(135deg, var(--navy) 0%, #0c1b30 100%);
+    border: 1.5px solid var(--gold);
+    border-radius: 12px;
+    padding: 26px 28px;
+    color: #fff;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 24px;
+    align-items: center;
+    margin-top: 24px;
+  }
+
+  .ruyi-nl-badge {
+    display: inline-block;
+    background: rgba(197, 160, 89, 0.2);
+    border: 1px solid var(--gold);
+    color: #f3dfb9;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+
+  .ruyi-nl-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 8px;
+  }
+
+  .ruyi-nl-desc {
+    font-size: 13.5px;
+    color: #d6e0ec;
+    margin: 0 0 10px;
+    line-height: 1.6;
+  }
+
+  .ruyi-nl-perks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    font-size: 12.5px;
+    color: #f3dfb9;
+  }
+
+  .ruyi-nl-form-box {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(243, 223, 185, 0.25);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .ruyi-nl-input {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--ink);
+    background: #fff;
+  }
+
+  .ruyi-nl-submit {
+    width: 100%;
+    padding: 11px 16px;
+    background: var(--gold);
+    color: #0c1b30;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .ruyi-nl-submit:hover {
+    opacity: 0.92;
+  }
+
+  .ruyi-nl-hint {
+    font-size: 11.5px;
+    color: #b8c7d9;
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  .ruyi-nl-msg {
+    display: none;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .ruyi-nl-msg.ok {
+    display: block;
+    background: rgba(33, 104, 97, 0.45);
+    border: 1px solid #6ee7b7;
+    color: #ecfdf5;
+  }
+
+  .ruyi-nl-msg.err {
+    display: block;
+    background: rgba(184, 58, 45, 0.45);
+    border: 1px solid #fca5a5;
+    color: #fef2f2;
+  }
+
+  .footer-nl-container {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+  }
+
   @media(max-width: 768px) {
     .vision-grid { grid-template-columns: 1fr; gap: 24px; }
     .vision-section { padding: 24px; }
@@ -285,6 +804,11 @@
     .guide-preview-frame iframe { height: 360px; }
     .article-modal-content { padding: 24px; }
     .games-grid-4 { grid-template-columns: 1fr; }
+    .tenki-body { padding: 22px 18px; }
+    .tenki-form-grid { grid-template-columns: 1fr; }
+    .tenki-birth-row { grid-template-columns: 1fr; }
+    .tenki-kpi-grid { grid-template-columns: 1fr; }
+    .ruyi-nl-card { grid-template-columns: 1fr; padding: 20px 18px; gap: 16px; }
   }
 </style>
 </head>
@@ -292,6 +816,7 @@
 <header class="site-header">
 <a class="brand" href="index.html"><span class="brand-mark">如</span><span>茹意算盤<small>Stay Ahead, Stay Protected.</small></span></a>
 <nav>
+  <a href="#tenki-report" class="nav-highlight">天機財報</a>
   <a href="#vision">專欄理念</a>
   <a href="#library">文章庫</a>
   <a href="#qa">財務問答</a>
@@ -305,11 +830,180 @@
 <div class="hero-copy"><div class="eyebrow">TAIWAN × UNITED STATES · FINANCIAL EDUCATION</div>
 <h1>讓財務知識，<br><em>成為安心生活的力量。</em></h1>
 <p>陪伴台美家庭與企業主, 看懂退休、教育基金、生意與稅務規劃的跨境財務教育知識。</p>
-<div class="hero-actions"><a class="btn primary" href="#library">探索知識文章庫</a><a class="btn secondary" href="#games">前往理財遊戲中心</a></div>
+<div class="hero-actions">
+  <a class="btn primary" href="#tenki-report">測算【天機財報】未來五年盤勢</a>
+  <a class="btn secondary" href="#library">探索知識文章庫</a>
+  <a class="btn secondary" href="#games">理財遊戲中心</a>
+</div>
 <div class="hero-proof"><span>繁體中文專屬</span><span>台美跨境視角</span><span>專業理財教育</span></div></div>
 <div class="hero-art"><img src="assets/founder-illustration.jpg" alt="茹意算盤創辦人品牌人物插畫"><div class="art-caption">I-Ju Yeh <small>Financial Education · Taiwan &amp; U.S.</small></div></div>
 </section>
 <section class="trust-strip"><span>RETIREMENT</span><span>EDUCATION</span><span>BUSINESS TAX</span><span>LEGACY PLANNING</span></section>
+
+<!-- =========================================================================
+     獨立專區：【天機財報】今日盤勢與未來五年運勢總覽（含電子報訂閱）
+     ========================================================================= -->
+<section class="tenki-wrapper" id="tenki-report">
+  <div class="tenki-ticker">
+    <div><span class="tenki-ticker-tag">天機快訊</span>大限盤勢：結構重組期 ▲ 專業變現與配置效率升級</div>
+    <div id="tenkiTickerCycle"><span class="tenki-ticker-tag">未來五年</span>滾動推演中</div>
+    <div><span class="tenki-ticker-tag">茹意算盤</span>Stay Ahead. Stay Protected.</div>
+  </div>
+
+  <div class="tenki-masthead">
+    <div class="eyebrow">RUYI SUANPAN • WEALTH &amp; FORTUNE INTELLIGENCE</div>
+    <h2>【天機財報】<span>今日盤勢與未來五年運勢總覽</span></h2>
+    <p>結合東方紫微流年節奏與現代行為財務配置邏輯，30 秒為您生成專屬《未來五年事業與財富推演報告》。</p>
+    <div class="tenki-meta-bar">
+      <span>發行單位：茹意算盤財經研究室</span>
+      <span>•</span>
+      <span id="tenkiCycleBadge">推演週期：未來五年滾動推演</span>
+      <span>•</span>
+      <span>分析維度：命格基因 × 現實財務座標</span>
+    </div>
+  </div>
+
+  <div class="tenki-body">
+    <div class="tenki-mode-tabs">
+      <div class="tenki-mode-btn active" id="tabBirth" onclick="switchTenkiMode('birth')">🗓️ 生辰流年定盤（輸入西元生日）</div>
+      <div class="tenki-mode-btn" id="tabQuiz" onclick="switchTenkiMode('quiz')">🧭 免生辰・財富直覺快測（3題）</div>
+    </div>
+
+    <div class="tenki-form-grid">
+      <div class="tenki-field">
+        <label for="tenkiUserName">1. 稱呼（顯示於專屬財報抬頭與報表圖片）</label>
+        <input type="text" id="tenkiUserName" placeholder="例如：Alex、陳小姐（選填，預設「貴賓」）">
+      </div>
+      <div class="tenki-field">
+        <label for="tenkiLifeStage">2. 校準您目前的「現實財務座標」</label>
+        <select id="tenkiLifeStage">
+          <option value="retirement">🛡️ 家庭責任與中長期退休藍圖規劃期（台美退休與現金流）</option>
+          <option value="transition">🔄 職涯轉型／跑道轉換期（評估換工作、進修或切換領域）</option>
+          <option value="multitrack">🚀 多軌收入／顧問與副業發展期（本業之外經營諮詢或接案）</option>
+          <option value="crossborder">🌎 跨國生活／台美雙邊資產與稅務重整期（帳戶合規與配置）</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 模式 A：生辰定盤 -->
+    <div id="tenkiPanelBirth" style="margin-bottom: 18px;">
+      <div class="tenki-field">
+        <label>3. 出生西元日期與時辰（時辰可選「不確定」）</label>
+        <div class="tenki-birth-row">
+          <input type="date" id="tenkiBirthDate" value="1982-05-15">
+          <select id="tenkiBirthHour">
+            <option value="unknown">時辰：不確定／略過</option>
+            <option value="zi">子時 (23:00–00:59)</option>
+            <option value="chou">醜時 (01:00–02:59)</option>
+            <option value="yin">寅時 (03:00–04:59)</option>
+            <option value="mao">卯時 (05:00–06:59)</option>
+            <option value="chen">辰時 (07:00–08:59)</option>
+            <option value="si" selected>巳時 (09:00–10:59)</option>
+            <option value="wu">午時 (11:00–12:59)</option>
+            <option value="wei">未時 (13:00–14:59)</option>
+            <option value="shen">申時 (15:00–16:59)</option>
+            <option value="you">酉時 (17:00–18:59)</option>
+            <option value="xu">戌時 (19:00–20:59)</option>
+            <option value="hai">亥時 (21:00–22:59)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 模式 B：免生辰情境快測 -->
+    <div id="tenkiPanelQuiz" class="hidden" style="margin-bottom: 18px;">
+      <div class="tenki-quiz-card">
+        <div class="tenki-quiz-q">Q1. 面對一筆意外獎金或閒置資金，您的第一直覺是？</div>
+        <label class="tenki-option"><input type="radio" name="tq1" value="0" checked> 先研究規則、稅務與風險報酬比，確認安全邊際再配置</label>
+        <label class="tenki-option"><input type="radio" name="tq1" value="1"> 投入能提升自身專業技能、副業或人脈槓桿的項目</label>
+        <label class="tenki-option"><input type="radio" name="tq1" value="2"> 優先存進穩健帳戶或家庭準備金，看到現金水位上升才安心</label>
+      </div>
+      <div class="tenki-quiz-card">
+        <div class="tenki-quiz-q">Q2. 在職場或事業合作中，您最常扮演哪種角色？</div>
+        <label class="tenki-option"><input type="radio" name="tq2" value="0" checked> 深度分析者：擅長拆解複雜問題、把專業知識講清楚</label>
+        <label class="tenki-option"><input type="radio" name="tq2" value="1"> 開創整合者：喜歡跨界串聯資源、尋找新賽道與多軌機會</label>
+        <label class="tenki-option"><input type="radio" name="tq2" value="2"> 穩健掌舵者：重視制度合規、長期信任與團隊資源統籌</label>
+      </div>
+      <div class="tenki-quiz-card">
+        <div class="tenki-quiz-q">Q3. 過去一年，您在財務上最常出現的內心戲是？</div>
+        <label class="tenki-option"><input type="radio" name="tq3" value="0" checked> 資訊看很多、分析很細，但有時因追求完美而延後出手</label>
+        <label class="tenki-option"><input type="radio" name="tq3" value="1"> 同時想做的事太多、戰線拉長，需要更有系統的現金流管理</label>
+        <label class="tenki-option"><input type="radio" name="tq3" value="2"> 擔心通膨與環境變動，希望替家庭建立更抗風險的防護網</label>
+      </div>
+    </div>
+
+    <button class="tenki-submit-btn" onclick="generateTenkiReport()">立即生成我的【天機財報】未來五年推演報告 ➔</button>
+
+    <!-- 財報輸出區 -->
+    <div id="tenkiReportOutput">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;">
+        <h3 id="tenkiReportHeading" style="color: var(--navy); font-size: 20px; margin: 0;">📑 【天機財報】專屬流年與財富配置總覽</h3>
+        <span id="tenkiReportRangeBadge" style="background: var(--gold-light); color: var(--navy); border: 1px solid var(--gold); padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 700;">未來五年滾動推演</span>
+      </div>
+
+      <div class="tenki-kpi-grid">
+        <div class="tenki-kpi-card">
+          <div class="tenki-kpi-label">核心財富命格</div>
+          <div class="tenki-kpi-val" id="tenkiKpiArchetype">—</div>
+          <div class="tenki-kpi-sub" id="tenkiKpiStars">—</div>
+        </div>
+        <div class="tenki-kpi-card">
+          <div class="tenki-kpi-label">未來五年主旋律</div>
+          <div class="tenki-kpi-val" id="tenkiKpiTheme">—</div>
+          <div class="tenki-kpi-sub">先整隊蓄勢・後主場收成</div>
+        </div>
+        <div class="tenki-kpi-card">
+          <div class="tenki-kpi-label">黃金發力窗口</div>
+          <div class="tenki-kpi-val" id="tenkiKpiPeak">—</div>
+          <div class="tenki-kpi-sub">能見度與專業變現高峰</div>
+        </div>
+      </div>
+
+      <div class="tenki-core-box">
+        <h4>一、 命盤核心格局與當前大限底色</h4>
+        <p id="tenkiCoreText" style="margin: 0;"></p>
+      </div>
+
+      <h4 style="color: var(--navy); font-size: 16px; margin: 0 0 6px;">二、 未來五年盤勢與事業財務逐年推演</h4>
+      <p style="font-size: 13px; color: var(--muted); margin: 0 0 10px;">系統依當下年份自動推算未來五年干支節奏，標註每年進攻與防禦重點：</p>
+      <div class="tenki-table-wrap">
+        <table class="tenki-table">
+          <thead>
+            <tr>
+              <th style="width: 18%;">年份／干支</th>
+              <th style="width: 22%;">流年盤勢定位</th>
+              <th style="width: 30%;">事業與收入推進重點</th>
+              <th style="width: 30%;">財務配置與避坑提醒</th>
+            </tr>
+          </thead>
+          <tbody id="tenkiYearlyBody"></tbody>
+        </table>
+      </div>
+
+      <h4 style="color: var(--navy); font-size: 16px; margin: 0 0 10px;">三、 給您的三條破局行動心法</h4>
+      <ul class="tenki-strategy-list" id="tenkiStrategyList"></ul>
+
+      <div class="tenki-action-box">
+        <h4>🧭 茹意算盤・為您配對的下一步實戰資源</h4>
+        <p id="tenkiStageDesc"></p>
+        <div class="tenki-cta-grid" id="tenkiStageLinks"></div>
+      </div>
+
+      <div class="tenki-tools-bar">
+        <button class="btn primary" onclick="downloadTenkiImage()">🖼️ 一鍵下載報表圖片 (.PNG)</button>
+        <button class="btn secondary" onclick="copyTenkiSummary()">📋 複製五年財報重點摘要</button>
+        <button class="btn secondary" onclick="resetTenkiForm()">🔄 重新測算其他條件</button>
+      </div>
+
+      <!-- 報表底部電子報訂閱入口 -->
+      <div id="tenkiNewsletterSlot"></div>
+
+      <p style="font-size: 12px; color: var(--muted); background: #f8fafc; padding: 12px 14px; border-radius: 8px; margin-top: 18px; line-height: 1.6;">
+        <strong>【茹意算盤・理性與合規聲明】</strong>本《天機財報》結合傳統紫微流年節奏隱喻與現代行為財務學框架，協助您梳理職涯與中長期資產配置優先順序，所有內容僅供自我探索與理財教育參考，不構成特定投資標的、稅務申報或保險產品之收益保證。
+      </p>
+    </div>
+  </div>
+</section>
 
 <!-- 創辦人的話 / 茹意專欄理念 -->
 <section class="section vision-section" id="vision">
@@ -436,14 +1130,20 @@
 </div>
 </section>
 
-<!-- 茹意理財遊戲中心 -->
+<!-- 茹意理財遊戲中心（已加入：台美家庭退休財務健檢） -->
 <section class="section game-section" id="games">
 <div class="section-heading">
-  <div><div class="eyebrow">LEARN BY PLAYING · 5 FEATURED TOOLS &amp; GAMES</div><h2>茹意理財遊戲中心</h2></div>
+  <div><div class="eyebrow">LEARN BY PLAYING · 6 FEATURED TOOLS &amp; GAMES</div><h2>茹意理財遊戲中心</h2></div>
   <p>點擊下方任一工具或遊戲，先了解核心觀念與玩法，再馬上開始體驗！</p>
 </div>
 
 <div class="game-center-grid games-grid-4">
+  <div class="game-item-card" data-game="retirementCheckup" style="border: 1.5px solid var(--gold); background: #fffdf8;">
+    <span class="game-tag">最新上線 · 家庭健檢</span>
+    <h3>台美家庭退休財務健檢</h3>
+    <p>整合台美雙邊退休金來源、家庭保障與現金流節奏，透過互動檢核表快速盤點退休準備度與潛在缺口。</p>
+    <button class="btn primary open-rule-btn" data-target="retirementCheckup">查看玩法並開始</button>
+  </div>
   <div class="game-item-card" data-game="island">
     <span class="game-tag">旗艦主打 · 互動導覽</span>
     <h3>台美財富探索島</h3>
@@ -513,11 +1213,16 @@
     <p>科學訓練讓我習慣面對複雜的問題時，先拆解、找出關鍵因素，再一步一步理解它。後來接觸美國家庭財務與金融教育，我發現這樣的思考方式，同樣可以用在財務世界。</p>
     <p>因為財務規劃其實也很像一個需要慢慢解開的問題：<strong>先了解現況 → 看懂選項 → 理解風險 → 再做決定。</strong></p>
     <p>而我自己同時生活在台灣與美國之間，也更能感受到跨境家庭在面對退休、教育、稅務、資產與家庭保障時，經常會遇到不同制度與觀念交錯的情況。</p>
-    <p>因此，我創立「茹意算盤」，希望把自己一路累積的科學思維、學習經驗，以及對台美生活與財務議題的理解，整理成一個容易親近的知識平台。</p>
+    <p>因此，我創立了「茹意算盤」，希望把自己一路累積的科學思維、學習經驗，以及對台美生活與財務議題的理解，整理成一個容易親近的知識平台。</p>
     <p style="margin-top: 12px; font-style: italic; color: var(--navy);">這裡不追求把複雜的事情講得更複雜。我們希望做的是：把複雜的財務概念說清楚，把重要的問題提早想，讓每個人都更有能力做出自己的選擇。</p>
     <p style="margin-top: 12px; font-weight: 700;">Stay Ahead. Stay Protected.<br><span style="font-weight: 400; font-size: 14px; color: var(--muted);">提前了解，才能更有準備。</span></p>
     <a class="text-link" href="mailto:ijuyehixy19@gmail.com">ijuyehixy19@gmail.com →</a>
   </div>
+</section>
+
+<!-- 全站頁尾常駐電子報訂閱區 -->
+<section class="footer-nl-container" id="newsletter">
+  <div id="footerNewsletterSlot"></div>
 </section>
 
 <section class="contact-band" id="contact">
@@ -527,11 +1232,123 @@
 </main>
 <footer class="footer">
   <div><strong>茹意算盤</strong><small>Stay Ahead, Stay Protected.</small></div>
-  <div class="footer-links"><a href="privacy.html">隱私權政策</a><a href="disclaimer.html">教育與免責聲明</a><a href="mailto:ijuyehixy19@gmail.com">聯絡我們</a></div>
+  <div class="footer-links"><a href="#tenki-report">天機財報</a><a href="#newsletter">訂閱月刊</a><a href="privacy.html">隱私權政策</a><a href="disclaimer.html">教育與免責聲明</a><a href="mailto:ijuyehixy19@gmail.com">聯絡我們</a></div>
   <p>© 2026 Ruyi Suanpan. All rights reserved.</p>
 </footer>
 
+<!-- 電子報訂閱卡片模板（支援 Buttondown 與 MailerLite） -->
+<template id="ruyiNewsletterTemplate">
+  <div class="ruyi-nl-card">
+    <div>
+      <span class="ruyi-nl-badge">MONTHLY BRIEFING • 茹意算盤月刊</span>
+      <h3 class="ruyi-nl-title">訂閱《每月理財與生活重點摘要》</h3>
+      <p class="ruyi-nl-desc">每個月只寄 1 封信，3 分鐘幫你梳理當月盤勢節奏、台美生活稅務提醒與精選實戰工具，不推銷、不打擾。</p>
+      <ul class="ruyi-nl-perks">
+        <li>✓ 每月盤勢與節氣提醒</li>
+        <li>✓ 1 篇精選深度好文</li>
+        <li>✓ 互動工具與指南優先體驗</li>
+      </ul>
+    </div>
+    <div class="ruyi-nl-form-box">
+      <form class="ruyi-nl-form" onsubmit="handleRuyiNewsletterSubmit(event)">
+        <input type="email" class="ruyi-nl-input" placeholder="輸入您的常用 Email 信箱..." required>
+        <button type="submit" class="ruyi-nl-submit">免費訂閱月刊摘要 ➔</button>
+        <div class="ruyi-nl-hint">由自動化電子報服務發送，信件底部隨時可一鍵退訂。</div>
+        <div class="ruyi-nl-msg"></div>
+      </form>
+    </div>
+  </div>
+</template>
+
 <script>
+  /* =========================================================================
+     0. 電子報服務設定（Buttondown / MailerLite）
+     ========================================================================= */
+  const NEWSLETTER_CONFIG = {
+    provider: 'buttondown', // 可選 'buttondown' 或 'mailerlite'
+    // Buttondown：把 YOUR_BUTTONDOWN_USERNAME 換成你的 Buttondown 帳號名稱
+    buttondownEndpoint: 'https://buttondown.com/api/emails/embed-subscribe/YOUR_BUTTONDOWN_USERNAME',
+    // MailerLite：填入你的 MailerLite 嵌入表單 action 網址
+    mailerLiteEndpoint: 'https://assets.mailerlite.com/jsonp/YOUR_ACCOUNT_ID/forms/YOUR_FORM_ID/subscribe'
+  };
+
+  (function mountRuyiNewsletters() {
+    const tpl = document.getElementById('ruyiNewsletterTemplate');
+    if (!tpl) return;
+    [
+      { slotId: 'tenkiNewsletterSlot', source: 'tenki-report' },
+      { slotId: 'footerNewsletterSlot', source: 'site-footer' }
+    ].forEach(item => {
+      const container = document.getElementById(item.slotId);
+      if (container) {
+        const clone = tpl.content.cloneNode(true);
+        clone.querySelector('.ruyi-nl-form').dataset.source = item.source;
+        container.appendChild(clone);
+      }
+    });
+  })();
+
+  async function handleRuyiNewsletterSubmit(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const input = form.querySelector('.ruyi-nl-input');
+    const btn = form.querySelector('.ruyi-nl-submit');
+    const msg = form.querySelector('.ruyi-nl-msg');
+    const source = form.dataset.source || 'web';
+    const email = input.value.trim();
+
+    if (!email || !email.includes('@')) {
+      msg.className = 'ruyi-nl-msg err';
+      msg.textContent = '請輸入有效的 Email 信箱。';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '訂閱處理中...';
+
+    try {
+      if (NEWSLETTER_CONFIG.provider === 'buttondown') {
+        if (NEWSLETTER_CONFIG.buttondownEndpoint.includes('YOUR_BUTTONDOWN_USERNAME')) {
+          throw new Error('尚未填入 Buttondown 帳號名稱');
+        }
+        const params = new URLSearchParams();
+        params.append('email', email);
+        params.append('tag', `ruyi-suanpan:${source}`);
+        await fetch(NEWSLETTER_CONFIG.buttondownEndpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: params.toString()
+        });
+      } else if (NEWSLETTER_CONFIG.provider === 'mailerlite') {
+        if (NEWSLETTER_CONFIG.mailerLiteEndpoint.includes('YOUR_ACCOUNT_ID')) {
+          throw new Error('尚未填入 MailerLite 表單網址');
+        }
+        const fd = new FormData();
+        fd.append('fields[email]', email);
+        fd.append('fields[source]', source);
+        await fetch(NEWSLETTER_CONFIG.mailerLiteEndpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: fd
+        });
+      }
+
+      msg.className = 'ruyi-nl-msg ok';
+      msg.textContent = '✅ 訂閱成功！下一期《茹意算盤》每月重點摘要將準時送達您的信箱。';
+      input.value = '';
+      btn.textContent = '已完成訂閱 ✓';
+    } catch (err) {
+      msg.className = 'ruyi-nl-msg err';
+      msg.textContent = `尚未完成電子報端點設定（${err.message}），請於程式碼 NEWSLETTER_CONFIG 填入帳號網址。`;
+      btn.disabled = false;
+      btn.textContent = '免費訂閱月刊摘要 ➔';
+    }
+  }
+
+  /* =========================================================================
+     1. Supabase 雲端知識文章庫（完整保留原有邏輯）
+     ========================================================================= */
   const SUPABASE_URL = "https://nnzknvhyfyfvwcvzsehg.supabase.co";
   const SUPABASE_KEY = "sb_publishable_8YUNF2yAUi_jH5oLYeTxjQ_XfKA1Ezh";
   const cloudDb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -669,7 +1486,16 @@
     loadFrontendArticles();
   });
 
+  /* =========================================================================
+     2. 茹意理財遊戲中心（已加入：台美家庭退休財務健檢）
+     ========================================================================= */
   const gameDataConfig = {
+    retirementCheckup: {
+      title: "台美家庭退休財務健檢",
+      desc: "專為台美跨境家庭設計的互動健檢工具，從退休收入來源、雙邊稅務與醫療保障到現金流安全邊際，一步步盤點目前的退休準備度與優先補強方向。",
+      actionType: "embed",
+      url: "game/台美家庭退休財務健檢.html"
+    },
     island: {
       title: "I-Ju Yeh 台美財富探索島",
       desc: "這是一款為台美家庭設計的互動情境導覽，透過 3D 浮島與生活決策關卡，帶你體驗資產配置與退休規劃的關鍵選擇。",
@@ -702,6 +1528,23 @@
     }
   };
 
+  function launchGameDirectly(gameKey) {
+    const game = gameDataConfig[gameKey];
+    if (!game) return;
+    document.getElementById("gameRuleContainer").classList.add("hidden");
+    const area = document.getElementById("gameArea");
+    document.getElementById("activeGameTitle").textContent = game.title;
+    const container = document.getElementById("gameContentContainer");
+
+    if (game.actionType === "link") {
+      window.open(game.url, "_blank");
+    } else {
+      container.innerHTML = `<iframe src="${game.url}"></iframe>`;
+      area.classList.remove("hidden");
+      area.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+
   document.querySelectorAll(".open-rule-btn").forEach(btn => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -713,20 +1556,7 @@
       document.getElementById("ruleText").textContent = game.desc;
       
       const playBtn = document.getElementById("playGameBtn");
-      playBtn.onclick = () => {
-        document.getElementById("gameRuleContainer").classList.add("hidden");
-        const area = document.getElementById("gameArea");
-        document.getElementById("activeGameTitle").textContent = game.title;
-        
-        const container = document.getElementById("gameContentContainer");
-        if(game.actionType === "link") {
-          window.open(game.url, "_blank");
-        } else {
-          container.innerHTML = `<iframe src="${game.url}"></iframe>`;
-          area.classList.remove("hidden");
-          area.scrollIntoView({ behavior: 'smooth' });
-        }
-      };
+      playBtn.onclick = () => launchGameDirectly(gameKey);
 
       const ruleContainer = document.getElementById("gameRuleContainer");
       ruleContainer.classList.remove("hidden");
@@ -740,6 +1570,400 @@
 
   function closeGameArea() {
     document.getElementById("gameArea").classList.add("hidden");
+  }
+
+  /* =========================================================================
+     3. 【天機財報】動態未來五年年份引擎與 Canvas 報表圖片匯出
+     ========================================================================= */
+  let tenkiMode = 'birth';
+  let lastTenkiReport = null;
+
+  const TENKI_STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+  const TENKI_BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+
+  function getTenkiGanzhi(year) {
+    const offset = year - 1984;
+    const stem = TENKI_STEMS[((offset % 10) + 10) % 10];
+    const branch = TENKI_BRANCHES[((offset % 12) + 12) % 12];
+    return `${year} ${stem}${branch}`;
+  }
+
+  function getTenkiFiveYears() {
+    const startYear = new Date().getFullYear();
+    return [0, 1, 2, 3, 4].map(i => {
+      const y = startYear + i;
+      return {
+        year: y,
+        label: `第${i + 1}年（${getTenkiGanzhi(y)}）`,
+        short: `${y}`
+      };
+    });
+  }
+
+  (function initTenkiHeader() {
+    const years = getTenkiFiveYears();
+    const range = `${years[0].short}–${years[4].short}`;
+    document.getElementById('tenkiCycleBadge').textContent = `推演週期：未來五年（${range}）`;
+    document.getElementById('tenkiReportRangeBadge').textContent = `未來五年（${range}）`;
+    document.getElementById('tenkiTickerCycle').innerHTML =
+      `<span class="tenki-ticker-tag">未來五年</span>${years[0].short}（蓄勢整隊） ➔ ${years[1].short}（主場發力） ➔ ${years[3].short}（專業收成）`;
+  })();
+
+  function switchTenkiMode(mode) {
+    tenkiMode = mode;
+    document.getElementById('tabBirth').classList.toggle('active', mode === 'birth');
+    document.getElementById('tabQuiz').classList.toggle('active', mode === 'quiz');
+    document.getElementById('tenkiPanelBirth').classList.toggle('hidden', mode !== 'birth');
+    document.getElementById('tenkiPanelQuiz').classList.toggle('hidden', mode !== 'quiz');
+  }
+
+  const TENKI_ARCHETYPES = [
+    {
+      name: '專業思辨・知識變現型',
+      stars: '太陽・巨門星系特質',
+      theme: '深耕轉譯・口碑發力',
+      peakOffset: [1, 3],
+      coreText: '您的命盤帶有強烈的「專業解析與溝通轉譯」基因。核心競爭力不在單純靠體力換取固定薪資，而在於把複雜的專業規則、技術或制度講清楚，靠高度信任與口碑創造長期價值。未來五年正值結構重組與多軌並行的關鍵週期，只要打通「硬核專業＋系統化財務配置」的雙軌閉環，後續爆發力極強。',
+      yearTemplates: [
+        { tag: '蓄勢整隊・系統建立', type: 'steady', career: '適合釐清定位、考取關鍵認證或將專業服務模組化，切忌同時開太多戰線。', finance: '盤點現金流與緊急預備金，建立自動化儲蓄與退休金提撥紀律。' },
+        { tag: '主場發力・能見度躍升', type: 'bull', career: '個人專業話語權明顯提升，利於爭取關鍵專案主導權、轉職談薪或品牌變現。', finance: '隨著主動收入成長，同步檢視稅務結構與退休帳戶（401(k)/IRA）配置效率。' },
+        { tag: '跨界合作・貴人變現', type: 'bull', career: '機遇宮位發動，容易出現機構合作、專案顧問邀約或跨領域資源對接。', finance: '合作變多時留意合約條款與風險隔離，確保家庭醫療與收入中斷防護網到位。' },
+        { tag: '專業收成・聲譽高峰', type: 'bull', career: '知識含金量與專業聲譽達到階段高點，適合推出高價值諮詢體系或高門檻專案。', finance: '講究資產配置紀律與長期抗通膨佈局，將高峰期現金流轉化為穩健生息資產。' },
+        { tag: '版圖升級・新局開創', type: 'steady', career: '工作型態、生活基地或業務版圖迎來具魄力的升級，為下一個階段定調。', finance: '重大資金投入或跨境資產調度前，務必預留充足風險緩衝空間，穩中求進。' }
+      ],
+      strategies: [
+        { title: '1. 打造「硬專業＋軟輸出」的 T 型多軌組合', desc: '以「硬核專業背景」作為信任基石，搭配「教育、諮詢或內容規劃」作為變現出口，兩者相輔相成，抗風險能力最強。' },
+        { title: '2. 用「陽光合規、有憑有據」建立差異化壁壘', desc: '堅持不誇大承諾、用數據與邏輯說話，時間拉長一定能累積高黏著度的信任客群與合作方。' },
+        { title: '3. 抓緊未來五年上升段，提前做好財稅承接', desc: '第一年把基礎打紮實，後續收入與舞台將明顯放大；提前規劃好稅務與退休金容器，才能把賺到的錢留下來。' }
+      ]
+    },
+    {
+      name: '開創實戰・資源整合型',
+      stars: '武曲・七殺星系特質',
+      theme: '破局開拓・精準配置',
+      peakOffset: [1, 2],
+      coreText: '您的財富基因具備極強的「行動決斷力與結果導向」。您不甘於一成不變的舒適圈，敏銳度高、敢於在變動中搶佔先機，適合在業績驅動、專案開拓或高成長賽道中突圍。未來五年的關鍵在於「攻守平衡」——在衝刺事業版圖的同時，為自己建立一道不受單一市場波動影響的防禦底線。',
+      yearTemplates: [
+        { tag: '去蕪存菁・聚焦主力', type: 'steady', career: '收斂低效益的忙碌，集中火力在最具變現潛力的核心賽道，建立標準化流程。', finance: '檢視高波動資產比例，補足 6 個月以上家庭緊急預備金，強化下檔保護。' },
+        { tag: '突破重圍・業績躍進', type: 'bull', career: '行動力與市場機會高度契合，適合推進新業務線、跨界合作或爭取高分潤架構。', finance: '收入衝高期切忌同步膨脹消費，設定「獲利自動轉入穩健資產池」的硬紀律。' },
+        { tag: '資源結盟・規模放大', type: 'bull', career: '貴人與合作夥伴到位，利於透過團隊協作或策略聯盟放大戰果，擺脫單打獨鬥。', finance: '留意合夥與跨國金流合規細節，善用合法節稅工具留住實質淨利。' },
+        { tag: '制度沉澱・由攻轉穩', type: 'steady', career: '將前兩年的實戰經驗沉澱為可複製的商業模式或制度，降低對個人體力的依賴。', finance: '逐步提高固定收益與長期退休資產比重，降低整體投資組合的波動率。' },
+        { tag: '資產升級・新局佈局', type: 'bull', career: '具備開創新領域或升級事業基地的能量，格局更上一層樓。', finance: '評估中長期不動產、跨境資產傳承或家庭保障結構的全面升級。' }
+      ],
+      strategies: [
+        { title: '1. 為高衝刺事業加裝「財務安全氣囊」', desc: '武曲七殺賺錢爆發力強，但最忌現金流斷鏈。務必將「生活緊急預備金＋基礎保障」與「事業投資資金」嚴格分帳。' },
+        { title: '2. 從「親自衝鋒」升級為「系統與合作槓桿」', desc: '中段發力期是借力使力的好時機，善用專業分工與數位工具，讓單位時間產值最大化。' },
+        { title: '3. 嚴守停利與資產再平衡紀律', desc: '在順風年主動將部分高風險獲利轉入抗通膨、低波動的長期退休帳戶，把帳面富貴轉化為長久底氣。' }
+      ]
+    },
+    {
+      name: '穩健蓄水・長期複利型',
+      stars: '天府・太陰星系特質',
+      theme: '厚積薄發・複利增值',
+      peakOffset: [2, 4],
+      coreText: '您的財富底色是「精準規劃、重視安全感與長期累積」。您不喜歡毫無把握的投機，擅長在細節中控管風險、累積資源，對家庭責任與生活品質有著清晰的藍圖。未來五年運勢呈現「倒吃甘蔗、越走越穩」的格局，只要克服過度保守導致的現金閒置，複利效應將在後段顯著發酵。',
+      yearTemplates: [
+        { tag: '盤點架構・優化配置', type: 'steady', career: '在現有崗位或專業領域穩步深耕，累積跨部門或跨領域的實務資歷。', finance: '檢視銀行活存比例是否過高，分批建立抗通膨指數配置與稅務優惠帳戶。' },
+        { tag: '技能疊加・穩中求變', type: 'steady', career: '環境出現新契機，適度踏出舒適圈承接新任務，將成為後續升遷或加薪跳板。', finance: '維持定期定額投資紀律，不被短期市場雜音干擾既定長期計畫。' },
+        { tag: '貴人提攜・收益顯現', type: 'bull', career: '過去累積的可靠口碑獲得回報，利於晉升、核心團隊招募或長期穩定合約。', finance: '被動收入與投資複利開始展現明顯貢獻，可檢視家庭保障缺口並精準補強。' },
+        { tag: '資產穩固・生活質感', type: 'bull', career: '事業步入成熟穩健期，工作與家庭生活取得更理想的平衡點。', finance: '適合進行中長期退休現金流試算，確保未來提領階段的稅務效率與穩定度。' },
+        { tag: '庫藏豐盈・版圖定調', type: 'bull', career: '具備主導大型專案或獨立規劃生活與工作基地的實力，底氣十足。', finance: '資產配置進入收成與傳承規劃階段，穩健守護家庭財富護城河。' }
+      ],
+      strategies: [
+        { title: '1. 讓「安全感」從死存錢升級為「抗通膨資產配置」', desc: '純現金在長期通膨下反而隱含購買力縮水風險。透過資產分散配置，才能兼顧安心與增值。' },
+        { title: '2. 善用時間複利與稅務優惠容器', desc: '您的耐心是市場上最稀缺的優勢，善用退休金帳戶與複利工具，時間拉長勝率極高。' },
+        { title: '3. 在中期轉折適度擁抱結構性新機會', desc: '遇到經過審慎評估的新合作或職涯升級機會時，給自己 70 分把握就行動的勇氣，不必等到 100 分才出發。' }
+      ]
+    },
+    {
+      name: '智囊策略・制度紅利型',
+      stars: '天機・天梁星系特質',
+      theme: '洞悉規則・精準破局',
+      peakOffset: [1, 3],
+      coreText: '您的盤面充滿「策略思考、規則洞察與風險預判」的智慧能量。您非常擅長在複雜的制度、稅務、產業趨勢或人生轉折中找出最佳路徑，也常成為親友與團隊眼中的「軍師」。未來五年關鍵在於「從深度思考走向果斷落地」——只要設定好決策截止線，您的精準判斷將帶來極高回報。',
+      yearTemplates: [
+        { tag: '研究佈局・簡化決策', type: 'steady', career: '適合進行深度進修、產業研究或模式驗證，為自己設定明確的行動時間表。', finance: '建立「核心＋衛星」投資架構，核心部分交由自動化配置，減少反覆盯盤內耗。' },
+        { tag: '策略落地・價值凸顯', type: 'bull', career: '局勢變動反而凸顯您的應變與規劃長才，適合切入顧問、策略分析或高門檻領域。', finance: '運用對規則與稅制的理解，優化跨年度收入與退休金節稅配置。' },
+        { tag: '智囊結盟・口碑擴散', type: 'bull', career: '專業見解獲得關鍵貴人或機構賞識，容易展開高品質的專案合作或知識輸出。', finance: '檢視長期保障與資產風險隔離，確保家庭財務結構在任何情境下皆無後顧之憂。' },
+        { tag: '化科耀眼・專業定價', type: 'bull', career: '智慧能量發揮至極致，個人專業品牌與定價權大幅提升，進入收成期。', finance: '穩健累積生息資產，規劃中長期被動現金流與退休提領藍圖。' },
+        { tag: '格局翻新・從容掌舵', type: 'steady', career: '完成階段性目標後，迎來生活重心或工作場域的全新調整與升級。', finance: '保持資產流動性與彈性，為下一階段的人生計畫預留充裕籌碼。' }
+      ],
+      strategies: [
+        { title: '1. 設定「70% 資訊即決策」原則，打破分析癱瘓', desc: '天機星思慮極細，容易因多想三步而錯過最佳進場點。重大決策設定明確截止日，先小步驗證再放大投入。' },
+        { title: '2. 把「研究規則的能力」轉化為財務護城河', desc: '無論是職場制度、跨境稅務合規還是退休帳戶規則，您的理解力都能幫您避開多數人常踩的隱形罰單與稅務陷阱。' },
+        { title: '3. 輸出您的洞察，建立高信任度影響力', desc: '把腦中的架構整理成文章、工具或諮詢服務，您的清醒與客觀正是市場上最稀缺的價值。' }
+      ]
+    }
+  ];
+
+  const TENKI_STAGE_MAP = {
+    retirement: {
+      desc: '您目前正處於【家庭責任與中長期退休藍圖規劃期】，結合未來五年節奏逐步把主動收入轉化為抗通膨被動現金流，是最穩健的策略。建議優先體驗：',
+      buttons: [
+        { label: '🩺 立即體驗：《台美家庭退休財務健檢》', type: 'game', gameKey: 'retirementCheckup', primary: true },
+        { label: '📅 預約《15分鐘美國生活與退休配置需求評估》', type: 'link', url: 'https://forms.gle/kNU5jPbyrRJsySWz8', primary: false }
+      ]
+    },
+    transition: {
+      desc: '您目前正處於【職涯轉型／跑道轉換期】，未來五年節奏重在「先把安全墊與舊帳戶安頓好，再全力衝刺新舞台」。建議優先體驗：',
+      buttons: [
+        { label: '🎮 體驗遊戲：《401(k) 換工作大冒險》', type: 'game', gameKey: 'f401k', primary: true },
+        { label: '📅 預約《15分鐘美國生活與退休配置需求評估》', type: 'link', url: 'https://forms.gle/kNU5jPbyrRJsySWz8', primary: false }
+      ]
+    },
+    multitrack: {
+      desc: '您目前正處於【多軌收入／顧問與副業發展期】，隨著多元收入增加，提前做好稅務預留與家庭保障底座最為關鍵。建議優先體驗：',
+      buttons: [
+        { label: '📘 下載《美國稅務與退休理財生活指南》PDF', type: 'link', url: 'guides/us-tax-retirement-guide.pdf', primary: true },
+        { label: '📅 預約《15分鐘美國生活與退休配置需求評估》', type: 'link', url: 'https://forms.gle/kNU5jPbyrRJsySWz8', primary: false }
+      ]
+    },
+    crossborder: {
+      desc: '您目前正處於【跨國生活／台美雙邊資產與稅務重整期】，合規申報與雙邊資產配置清晰，才能在流年發力期無後顧之憂。建議優先體驗：',
+      buttons: [
+        { label: '🛡️ 挑戰測驗：《FBAR 與 FATCA 避雷大考驗》', type: 'game', gameKey: 'fbarFatca', primary: true },
+        { label: '🩺 體驗工具：《台美家庭退休財務健檢》', type: 'game', gameKey: 'retirementCheckup', primary: false }
+      ]
+    }
+  };
+
+  function generateTenkiReport() {
+    const nameInput = document.getElementById('tenkiUserName').value.trim();
+    const displayName = nameInput || '貴賓';
+    const stage = document.getElementById('tenkiLifeStage').value;
+
+    let idx = 0;
+    if (tenkiMode === 'birth') {
+      const bVal = document.getElementById('tenkiBirthDate').value;
+      const hVal = document.getElementById('tenkiBirthHour').value;
+      if (!bVal) {
+        alert('請選擇出生日期，或切換至「免生辰・財富直覺快測」模式！');
+        return;
+      }
+      const sumDigits = bVal.replace(/-/g, '').split('').reduce((a, b) => a + parseInt(b, 10), 0);
+      idx = (sumDigits + hVal.length) % TENKI_ARCHETYPES.length;
+    } else {
+      const q1 = parseInt(document.querySelector('input[name="tq1"]:checked').value, 10);
+      const q2 = parseInt(document.querySelector('input[name="tq2"]:checked').value, 10);
+      const q3 = parseInt(document.querySelector('input[name="tq3"]:checked').value, 10);
+      const total = q1 + q2 + q3;
+      if (total <= 1) idx = 3;
+      else if (total <= 3) idx = 0;
+      else if (total <= 4) idx = 1;
+      else idx = 2;
+    }
+
+    const arch = TENKI_ARCHETYPES[idx];
+    const years = getTenkiFiveYears();
+    const peakText = `${years[arch.peakOffset[0]].label} — ${years[arch.peakOffset[1]].label}`;
+    const mappedYears = arch.yearTemplates.map((t, i) => ({ ...t, yearLabel: years[i].label }));
+
+    lastTenkiReport = {
+      displayName,
+      archetypeName: arch.name,
+      stars: arch.stars,
+      theme: arch.theme,
+      peakText,
+      coreText: arch.coreText,
+      years: mappedYears
+    };
+
+    document.getElementById('tenkiReportHeading').textContent = `📑 【天機財報】${displayName} 的未來五年流年推演總覽`;
+    document.getElementById('tenkiKpiArchetype').textContent = arch.name;
+    document.getElementById('tenkiKpiStars').textContent = arch.stars;
+    document.getElementById('tenkiKpiTheme').textContent = arch.theme;
+    document.getElementById('tenkiKpiPeak').textContent = peakText;
+    document.getElementById('tenkiCoreText').textContent = arch.coreText;
+
+    const tbody = document.getElementById('tenkiYearlyBody');
+    tbody.innerHTML = mappedYears.map(row => {
+      const badge = row.type === 'bull'
+        ? '<span class="badge-bull">▲ 發力看漲</span>'
+        : '<span class="badge-steady">◆ 穩健整隊</span>';
+      return `
+        <tr>
+          <td style="font-weight: 800; color: var(--navy); white-space: nowrap;">${row.yearLabel}</td>
+          <td>${badge}<br><strong>${row.tag}</strong></td>
+          <td>${row.career}</td>
+          <td>${row.finance}</td>
+        </tr>
+      `;
+    }).join('');
+
+    document.getElementById('tenkiStrategyList').innerHTML = arch.strategies
+      .map(s => `<li><strong>${s.title}</strong>${s.desc}</li>`)
+      .join('');
+
+    const stageData = TENKI_STAGE_MAP[stage];
+    document.getElementById('tenkiStageDesc').textContent = stageData.desc;
+    const linksBox = document.getElementById('tenkiStageLinks');
+    linksBox.innerHTML = '';
+    stageData.buttons.forEach(b => {
+      const cls = b.primary ? 'tenki-cta-btn tenki-cta-gold' : 'tenki-cta-btn tenki-cta-outline';
+      if (b.type === 'game') {
+        const btn = document.createElement('button');
+        btn.className = cls;
+        btn.textContent = b.label;
+        btn.onclick = () => launchGameDirectly(b.gameKey);
+        linksBox.appendChild(btn);
+      } else {
+        const a = document.createElement('a');
+        a.className = cls;
+        a.href = b.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = b.label;
+        linksBox.appendChild(a);
+      }
+    });
+
+    const out = document.getElementById('tenkiReportOutput');
+    out.style.display = 'block';
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+    const chars = text.split('');
+    let line = '';
+    let curY = y;
+    for (let i = 0; i < chars.length; i++) {
+      const test = line + chars[i];
+      if (ctx.measureText(test).width > maxWidth && line !== '') {
+        ctx.fillText(line, x, curY);
+        line = chars[i];
+        curY += lineHeight;
+      } else {
+        line = test;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  function downloadTenkiImage() {
+    if (!lastTenkiReport) {
+      alert('請先生成您的【天機財報】推演報告！');
+      return;
+    }
+    const d = lastTenkiReport;
+    const width = 900;
+    const height = 1260;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(0, 0, width, height);
+
+    const grad = ctx.createLinearGradient(0, 0, width, 160);
+    grad.addColorStop(0, '#10243d');
+    grad.addColorStop(1, '#0c1b30');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, 160);
+
+    ctx.fillStyle = '#c5a059';
+    ctx.fillRect(0, 156, width, 4);
+
+    ctx.fillStyle = '#f3dfb9';
+    ctx.font = 'bold 14px "Noto Sans TC", sans-serif';
+    ctx.fillText('RUYI SUANPAN • WEALTH & FORTUNE INTELLIGENCE', 40, 38);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 30px "Noto Sans TC", sans-serif';
+    ctx.fillText(`【天機財報】${d.displayName} 的未來五年運勢總覽`, 40, 82);
+
+    ctx.fillStyle = '#f3dfb9';
+    ctx.font = '16px "Noto Sans TC", sans-serif';
+    ctx.fillText(`核心命格：${d.archetypeName}（${d.stars}）｜主旋律：${d.theme}`, 40, 122);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(40, 185, width - 80, 74);
+    ctx.strokeStyle = '#cbd5e1';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(40, 185, width - 80, 74);
+    ctx.fillStyle = '#c5a059';
+    ctx.fillRect(40, 185, 6, 74);
+
+    ctx.fillStyle = '#64748b';
+    ctx.font = 'bold 13px "Noto Sans TC", sans-serif';
+    ctx.fillText('未來五年黃金發力窗口', 62, 212);
+    ctx.fillStyle = '#10243d';
+    ctx.font = 'bold 20px "Noto Sans TC", sans-serif';
+    ctx.fillText(d.peakText, 62, 242);
+
+    ctx.fillStyle = '#fbf6ec';
+    ctx.fillRect(40, 280, width - 80, 175);
+    ctx.fillStyle = '#c5a059';
+    ctx.fillRect(40, 280, 5, 175);
+
+    ctx.fillStyle = '#10243d';
+    ctx.font = 'bold 17px "Noto Sans TC", sans-serif';
+    ctx.fillText('一、命盤核心格局與底色', 60, 310);
+
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '15px "Noto Sans TC", sans-serif';
+    wrapCanvasText(ctx, d.coreText, 60, 338, width - 120, 24);
+
+    ctx.fillStyle = '#10243d';
+    ctx.font = 'bold 18px "Noto Sans TC", sans-serif';
+    ctx.fillText('二、未來五年盤勢節奏一覽', 40, 492);
+
+    let rowY = 512;
+    d.years.forEach(item => {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(40, rowY, width - 80, 96);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(40, rowY, width - 80, 96);
+
+      ctx.fillStyle = item.type === 'bull' ? '#b83a2d' : '#216861';
+      ctx.fillRect(40, rowY, 6, 96);
+
+      ctx.fillStyle = '#10243d';
+      ctx.font = 'bold 16px "Noto Sans TC", sans-serif';
+      ctx.fillText(`${item.yearLabel}  •  ${item.tag}`, 60, rowY + 26);
+
+      ctx.fillStyle = '#334155';
+      ctx.font = '13.5px "Noto Sans TC", sans-serif';
+      wrapCanvasText(ctx, `事業：${item.career}`, 60, rowY + 50, width - 115, 19);
+      wrapCanvasText(ctx, `財務：${item.finance}`, 60, rowY + 72, width - 115, 19);
+
+      rowY += 108;
+    });
+
+    ctx.fillStyle = '#0c1b30';
+    ctx.fillRect(0, height - 108, width, 108);
+    ctx.fillStyle = '#f3dfb9';
+    ctx.font = 'bold 16px "Noto Sans TC", sans-serif';
+    ctx.fillText('茹意算盤｜Stay Ahead. Stay Protected.   ruyi-suanpan.pages.dev', 40, height - 68);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '12px "Noto Sans TC", sans-serif';
+    ctx.fillText('※ 本報表結合傳統流年節奏與現代財務教育邏輯生成，僅供自我探索與理財教育參考，不構成投資或產品保證。', 40, height - 36);
+
+    const link = document.createElement('a');
+    const safeName = d.displayName.replace(/[^\w\u4e00-\u9fa5_-]/g, '');
+    link.download = `天機財報_${safeName}_未來五年推演.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  function copyTenkiSummary() {
+    if (!lastTenkiReport) return;
+    const d = lastTenkiReport;
+    const text = `📑 【天機財報】${d.displayName} 的未來五年流年推演總覽\n• 核心財富命格：${d.archetypeName}\n• 黃金發力窗口：${d.peakText}\n• 核心解析：${d.coreText}\n\n👉 完整測算與理財指南請見「茹意算盤」：https://ruyi-suanpan.pages.dev/`;
+    navigator.clipboard.writeText(text).then(() => {
+      alert('已複製您的【天機財報】重點摘要！可直接貼上分享或留存筆記。');
+    });
+  }
+
+  function resetTenkiForm() {
+    document.getElementById('tenkiReportOutput').style.display = 'none';
+    document.getElementById('tenki-report').scrollIntoView({ behavior: 'smooth' });
   }
 </script>
 </body>
