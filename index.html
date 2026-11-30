@@ -671,131 +671,6 @@
     margin-top: 18px;
   }
 
-  /* =========================================================================
-     【電子報訂閱卡片】報表底部與全站頁尾雙軌共用
-     ========================================================================= */
-  .ruyi-nl-card {
-    background: linear-gradient(135deg, var(--navy) 0%, #0c1b30 100%);
-    border: 1.5px solid var(--gold);
-    border-radius: 12px;
-    padding: 26px 28px;
-    color: #fff;
-    display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 24px;
-    align-items: center;
-    margin-top: 24px;
-  }
-
-  .ruyi-nl-badge {
-    display: inline-block;
-    background: rgba(197, 160, 89, 0.2);
-    border: 1px solid var(--gold);
-    color: #f3dfb9;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 4px;
-    letter-spacing: 0.8px;
-    margin-bottom: 8px;
-  }
-
-  .ruyi-nl-title {
-    font-size: 19px;
-    font-weight: 800;
-    color: #fff;
-    margin: 0 0 8px;
-  }
-
-  .ruyi-nl-desc {
-    font-size: 13.5px;
-    color: #d6e0ec;
-    margin: 0 0 10px;
-    line-height: 1.6;
-  }
-
-  .ruyi-nl-perks {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 14px;
-    font-size: 12.5px;
-    color: #f3dfb9;
-  }
-
-  .ruyi-nl-form-box {
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(243, 223, 185, 0.25);
-    border-radius: 10px;
-    padding: 16px;
-  }
-
-  .ruyi-nl-input {
-    width: 100%;
-    padding: 11px 13px;
-    border-radius: 8px;
-    border: 1px solid #cbd5e1;
-    font-size: 14px;
-    margin-bottom: 10px;
-    color: var(--ink);
-    background: #fff;
-  }
-
-  .ruyi-nl-submit {
-    width: 100%;
-    padding: 11px 16px;
-    background: var(--gold);
-    color: #0c1b30;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .ruyi-nl-submit:hover {
-    opacity: 0.92;
-  }
-
-  .ruyi-nl-hint {
-    font-size: 11.5px;
-    color: #b8c7d9;
-    margin-top: 8px;
-    text-align: center;
-  }
-
-  .ruyi-nl-msg {
-    display: none;
-    margin-top: 10px;
-    padding: 9px 12px;
-    border-radius: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    text-align: center;
-  }
-
-  .ruyi-nl-msg.ok {
-    display: block;
-    background: rgba(33, 104, 97, 0.45);
-    border: 1px solid #6ee7b7;
-    color: #ecfdf5;
-  }
-
-  .ruyi-nl-msg.err {
-    display: block;
-    background: rgba(184, 58, 45, 0.45);
-    border: 1px solid #fca5a5;
-    color: #fef2f2;
-  }
-
-  .footer-nl-container {
-    max-width: 1100px;
-    margin: 0 auto 40px;
-    padding: 0 20px;
-  }
-
   @media(max-width: 768px) {
     .vision-grid { grid-template-columns: 1fr; gap: 24px; }
     .vision-section { padding: 24px; }
@@ -808,7 +683,6 @@
     .tenki-form-grid { grid-template-columns: 1fr; }
     .tenki-birth-row { grid-template-columns: 1fr; }
     .tenki-kpi-grid { grid-template-columns: 1fr; }
-    .ruyi-nl-card { grid-template-columns: 1fr; padding: 20px 18px; gap: 16px; }
   }
 </style>
 </head>
@@ -841,7 +715,7 @@
 <section class="trust-strip"><span>RETIREMENT</span><span>EDUCATION</span><span>BUSINESS TAX</span><span>LEGACY PLANNING</span></section>
 
 <!-- =========================================================================
-     獨立專區：【天機財報】今日盤勢與未來五年運勢總覽（含電子報訂閱）
+     獨立專區：【天機財報】今日盤勢與未來五年運勢總覽
      ========================================================================= -->
 <section class="tenki-wrapper" id="tenki-report">
   <div class="tenki-ticker">
@@ -994,9 +868,6 @@
         <button class="btn secondary" onclick="copyTenkiSummary()">📋 複製五年財報重點摘要</button>
         <button class="btn secondary" onclick="resetTenkiForm()">🔄 重新測算其他條件</button>
       </div>
-
-      <!-- 報表底部電子報訂閱入口 -->
-      <div id="tenkiNewsletterSlot"></div>
 
       <p style="font-size: 12px; color: var(--muted); background: #f8fafc; padding: 12px 14px; border-radius: 8px; margin-top: 18px; line-height: 1.6;">
         <strong>【茹意算盤・理性與合規聲明】</strong>本《天機財報》結合傳統紫微流年節奏隱喻與現代行為財務學框架，協助您梳理職涯與中長期資產配置優先順序，所有內容僅供自我探索與理財教育參考，不構成特定投資標的、稅務申報或保險產品之收益保證。
@@ -1220,11 +1091,6 @@
   </div>
 </section>
 
-<!-- 全站頁尾常駐電子報訂閱區 -->
-<section class="footer-nl-container" id="newsletter">
-  <div id="footerNewsletterSlot"></div>
-</section>
-
 <section class="contact-band" id="contact">
   <div><div class="eyebrow">LET'S CONNECT</div><h2>有問題，歡迎與我們聯繫。</h2><p>歡迎分享你想了解的財務教育主題。</p></div>
   <a class="btn light" href="mailto:ijuyehixy19@gmail.com?subject=茹意算盤網站聯絡">Email I-Ju Yeh</a>
@@ -1232,120 +1098,11 @@
 </main>
 <footer class="footer">
   <div><strong>茹意算盤</strong><small>Stay Ahead, Stay Protected.</small></div>
-  <div class="footer-links"><a href="#tenki-report">天機財報</a><a href="#newsletter">訂閱月刊</a><a href="privacy.html">隱私權政策</a><a href="disclaimer.html">教育與免責聲明</a><a href="mailto:ijuyehixy19@gmail.com">聯絡我們</a></div>
+  <div class="footer-links"><a href="#tenki-report">天機財報</a><a href="privacy.html">隱私權政策</a><a href="disclaimer.html">教育與免責聲明</a><a href="mailto:ijuyehixy19@gmail.com">聯絡我們</a></div>
   <p>© 2026 Ruyi Suanpan. All rights reserved.</p>
 </footer>
 
-<!-- 電子報訂閱卡片模板（支援 Buttondown 與 MailerLite） -->
-<template id="ruyiNewsletterTemplate">
-  <div class="ruyi-nl-card">
-    <div>
-      <span class="ruyi-nl-badge">MONTHLY BRIEFING • 茹意算盤月刊</span>
-      <h3 class="ruyi-nl-title">訂閱《每月理財與生活重點摘要》</h3>
-      <p class="ruyi-nl-desc">每個月只寄 1 封信，3 分鐘幫你梳理當月盤勢節奏、台美生活稅務提醒與精選實戰工具，不推銷、不打擾。</p>
-      <ul class="ruyi-nl-perks">
-        <li>✓ 每月盤勢與節氣提醒</li>
-        <li>✓ 1 篇精選深度好文</li>
-        <li>✓ 互動工具與指南優先體驗</li>
-      </ul>
-    </div>
-    <div class="ruyi-nl-form-box">
-      <form class="ruyi-nl-form" onsubmit="handleRuyiNewsletterSubmit(event)">
-        <input type="email" class="ruyi-nl-input" placeholder="輸入您的常用 Email 信箱..." required>
-        <button type="submit" class="ruyi-nl-submit">免費訂閱月刊摘要 ➔</button>
-        <div class="ruyi-nl-hint">由自動化電子報服務發送，信件底部隨時可一鍵退訂。</div>
-        <div class="ruyi-nl-msg"></div>
-      </form>
-    </div>
-  </div>
-</template>
-
 <script>
-  /* =========================================================================
-     0. 電子報服務設定（Buttondown / MailerLite）
-     ========================================================================= */
-  const NEWSLETTER_CONFIG = {
-    provider: 'buttondown', // 可選 'buttondown' 或 'mailerlite'
-    // Buttondown：把 YOUR_BUTTONDOWN_USERNAME 換成你的 Buttondown 帳號名稱
-    buttondownEndpoint: 'https://buttondown.com/api/emails/embed-subscribe/YOUR_BUTTONDOWN_USERNAME',
-    // MailerLite：填入你的 MailerLite 嵌入表單 action 網址
-    mailerLiteEndpoint: 'https://assets.mailerlite.com/jsonp/YOUR_ACCOUNT_ID/forms/YOUR_FORM_ID/subscribe'
-  };
-
-  (function mountRuyiNewsletters() {
-    const tpl = document.getElementById('ruyiNewsletterTemplate');
-    if (!tpl) return;
-    [
-      { slotId: 'tenkiNewsletterSlot', source: 'tenki-report' },
-      { slotId: 'footerNewsletterSlot', source: 'site-footer' }
-    ].forEach(item => {
-      const container = document.getElementById(item.slotId);
-      if (container) {
-        const clone = tpl.content.cloneNode(true);
-        clone.querySelector('.ruyi-nl-form').dataset.source = item.source;
-        container.appendChild(clone);
-      }
-    });
-  })();
-
-  async function handleRuyiNewsletterSubmit(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const input = form.querySelector('.ruyi-nl-input');
-    const btn = form.querySelector('.ruyi-nl-submit');
-    const msg = form.querySelector('.ruyi-nl-msg');
-    const source = form.dataset.source || 'web';
-    const email = input.value.trim();
-
-    if (!email || !email.includes('@')) {
-      msg.className = 'ruyi-nl-msg err';
-      msg.textContent = '請輸入有效的 Email 信箱。';
-      return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = '訂閱處理中...';
-
-    try {
-      if (NEWSLETTER_CONFIG.provider === 'buttondown') {
-        if (NEWSLETTER_CONFIG.buttondownEndpoint.includes('YOUR_BUTTONDOWN_USERNAME')) {
-          throw new Error('尚未填入 Buttondown 帳號名稱');
-        }
-        const params = new URLSearchParams();
-        params.append('email', email);
-        params.append('tag', `ruyi-suanpan:${source}`);
-        await fetch(NEWSLETTER_CONFIG.buttondownEndpoint, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: params.toString()
-        });
-      } else if (NEWSLETTER_CONFIG.provider === 'mailerlite') {
-        if (NEWSLETTER_CONFIG.mailerLiteEndpoint.includes('YOUR_ACCOUNT_ID')) {
-          throw new Error('尚未填入 MailerLite 表單網址');
-        }
-        const fd = new FormData();
-        fd.append('fields[email]', email);
-        fd.append('fields[source]', source);
-        await fetch(NEWSLETTER_CONFIG.mailerLiteEndpoint, {
-          method: 'POST',
-          mode: 'no-cors',
-          body: fd
-        });
-      }
-
-      msg.className = 'ruyi-nl-msg ok';
-      msg.textContent = '✅ 訂閱成功！下一期《茹意算盤》每月重點摘要將準時送達您的信箱。';
-      input.value = '';
-      btn.textContent = '已完成訂閱 ✓';
-    } catch (err) {
-      msg.className = 'ruyi-nl-msg err';
-      msg.textContent = `尚未完成電子報端點設定（${err.message}），請於程式碼 NEWSLETTER_CONFIG 填入帳號網址。`;
-      btn.disabled = false;
-      btn.textContent = '免費訂閱月刊摘要 ➔';
-    }
-  }
-
   /* =========================================================================
      1. Supabase 雲端知識文章庫（完整保留原有邏輯）
      ========================================================================= */
